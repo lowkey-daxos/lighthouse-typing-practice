@@ -35,14 +35,6 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## GitHub Pages
-
-1. Push the repo to GitHub.
-2. Go to Settings, then Pages.
-3. Under Build and deployment choose Deploy from a branch, `main`, `/ (root)`.
-
-The game ends up at `https://lowkey-daxos.github.io/lighthouse-typing-practice/`.
-
 ## Files
 
 ```
