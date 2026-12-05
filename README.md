@@ -4,7 +4,7 @@ A typing game in the browser. Words fall from the top of the screen and you type
 
 **Play:** https://lowkey-daxos.github.io/lighthouse-typing-practice/
 
-<img src="docs/screenshot.png" alt="Words falling towards the village in falling-words mode" width="720">
+<img src="docs/preview.png" alt="Words falling towards the village in falling-words mode" width="720">
 
 ## What's in it
 
