@@ -1,0 +1,26 @@
+{
+  "name": "lighthouse-typing-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small browser game for practising ten-finger typing, with falling words and long sentences.",
+  "author": "lowkey-daxos",
+  "license": "MIT",
+  "homepage": "https://lowkey-daxos.github.io/lighthouse-typing-practice/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lowkey-daxos/lighthouse-typing-practice.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lowkey-daxos/lighthouse-typing-practice/issues"
+  },
+  "keywords": [
+    "typing",
+    "typing-practice",
+    "game",
+    "canvas",
+    "vanilla-javascript"
+  ],
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}

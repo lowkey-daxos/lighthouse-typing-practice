@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lighthouse Typing Trainer</title>
+<meta name="description" content="Ten-finger typing practice game with falling words and long sentences.">
+<meta name="author" content="lowkey-daxos">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308161e'/%3E%3Cpath d='M12 26l2-14h4l2 14z' fill='%23e9f1f2'/%3E%3Cpath d='M13 12l3-5 3 5z' fill='%23ff7657'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div><h1>Lighthouse Typing Trainer</h1><p>Ten-finger typing practice.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ib" id="menu">Menu</button><button class="ib" id="stats">Stats</button><button class="ib" id="pause">Pause</button><div class="vol"><button class="ib" id="snd" aria-label="Sound"></button><div class="vp"><div><input type="range" id="vs" min="0" max="100" step="1" aria-label="Volume"></div></div></div></div>
+ </header>
+ <div class="frame">
+  <div class="hud" aria-live="off">
+   <div class="s"><span id="hL">Level</span><b id="hN">1</b></div>
+     <div class="bar" title="Progress"><i id="hP"></i></div>
+   <div class="s"><span>Score</span><b id="hS">0</b></div>
+   <div class="s"><span>Words/min</span><b id="hW">0</b></div>
+   <div class="s"><span>Accuracy</span><b id="hA">100 %</b></div>
+  </div>
+  <div class="stage" id="stage">
+   <canvas id="cv"></canvas>
+   <div id="sent" hidden></div>
+   <div class="ov on" id="ov"><div class="page" id="pg"></div></div>
+  </div>
+  <div class="cmd">
+   <label for="inp">Type here</label>
+   <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Start typing a word…">
+  </div>
+ </div>
+ <footer class="foot">
+  Made by <a href="https://github.com/lowkey-daxos">lowkey-daxos</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://github.com/lowkey-daxos/lighthouse-typing-practice">source</a>
+  <span aria-hidden="true">·</span> MIT
+ </footer>
+</div>
+<noscript>This game needs JavaScript to run.</noscript>
+<script src="js/words.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

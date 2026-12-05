@@ -1,0 +1,77 @@
+/* Lighthouse Typing Trainer - styles
+   Author: lowkey-daxos
+   License: MIT */
+:root{color-scheme:dark;--f:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--bg:#08161e;--ink:#e9f1f2;--dim:#8fa9b0;--coral:#ff7657;--beam:#f2fbff;--warm:#ffcf6e;--panel:#0f2531;--line:#1f3d4b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;background:radial-gradient(900px 500px at 15% 0,#12303d,transparent 70%),var(--bg);min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #8fd6e6;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(12px,2.5vw,32px) max(3vw,12px)}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--dim)}
+.frame{background:linear-gradient(#1a3442,#0c1d26);padding:10px;border-radius:22px;box-shadow:0 30px 70px -25px #000,inset 0 1px 0 #ffffff1c}
+.hud{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:6px 8px 12px;font-weight:700}
+.hud .s{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.hud .s span{color:var(--dim);font-weight:500;font-size:14px}
+.hud .s b{font-size:20px;font-variant-numeric:tabular-nums}
+.bar{flex:1 1 160px;height:8px;background:#0a1a22;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fd6e6,var(--beam));transition:width .3s}
+.stage{position:relative;height:clamp(380px,64vh,640px);border-radius:14px;overflow:hidden;background:#0e1f2b;cursor:text}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmd{display:flex;gap:10px;align-items:center;padding:12px 8px 4px}
+.cmd label{color:var(--dim);font-size:14px;white-space:nowrap}
+.cmd input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#071219;color:var(--beam);font:700 20px var(--f);padding:0 16px;letter-spacing:.04em}
+.cmd input.err{border-color:var(--coral);animation:sh .25s}
+@keyframes sh{30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+.ib{min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;padding:0 14px}
+.ov{position:absolute;inset:0;display:none;place-items:center;padding:14px;background:#040c11b8;backdrop-filter:blur(3px);z-index:5;overflow:auto}
+.ov.on{display:grid}
+.page{background:linear-gradient(#eef2ef,#dfe6e3);color:#13232b;width:min(560px,100%);border-radius:6px 14px 14px 6px;padding:clamp(20px,4vw,34px);box-shadow:-8px 0 0 #9fb3b5 inset,0 30px 60px -20px #000;animation:pg .45s ease both;max-height:100%;overflow:auto}
+@keyframes pg{from{transform:translateY(20px) rotate(1deg);opacity:0}}
+.page .d{font-size:13px;color:#56707a;font-weight:700}
+.page h2{margin:4px 0 12px;font-size:clamp(26px,4vw,34px);line-height:1.05;font-weight:900}
+.page .t{font:500 16px/1.6 var(--f);margin:0}
+.page .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#13232b;color:#f2fbff;font-weight:900}
+.btn.alt{background:transparent;color:#13232b;border:2px solid #13232b}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.res div{background:#cfdcdb;border-radius:10px;padding:8px 12px}
+.res b{display:block;font-size:24px;font-weight:900;line-height:1.1}
+.res span{font-size:13px;color:#3c5560}
+@media(max-width:700px){.cmd label{display:none}.hud{gap:6px 14px}.hud .s b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.page,.cmd input.err{animation:none}}
+.gl{margin:16px 0 6px;font-size:13px;font-weight:700;color:#56707a;text-transform:uppercase;letter-spacing:.06em}
+.segs{display:flex;gap:8px;flex-wrap:wrap}
+.seg{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #13232b;background:transparent;color:#13232b;font-weight:700}
+.seg.on{background:#13232b;color:#f2fbff}
+.dh{margin:10px 0 0;font-size:15px;color:#3c5560}
+.st{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.st th{text-align:right;font-size:13px;color:#56707a;padding:4px 8px}
+.st td{padding:6px 8px;border-top:1px solid #b9c8c8;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.st td:first-child{text-align:left;font-weight:500}
+#sent{position:absolute;left:20%;right:4%;top:8%;z-index:2;background:#08161ee8;border:1px solid var(--line);border-radius:16px;padding:14px 20px 18px;box-shadow:0 20px 40px -20px #000}
+#sent[hidden]{display:none}
+#sent .sn{font-size:13px;color:var(--dim);margin-bottom:6px}
+#sent .sx{font:500 clamp(18px,2.5vw,28px)/1.65 var(--f);letter-spacing:.02em;color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere}
+#sent .d{color:var(--beam)}
+#sent .c{background:var(--warm);color:#08161e;border-radius:3px}
+#sent .c.x{background:var(--coral)}
+@media(max-width:700px){#sent{left:3%;right:3%;top:4%}}
+.ov{cursor:default}
+body{-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.page{position:relative}
+.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:#13232b;font:400 30px/1 var(--f);display:grid;place-items:center;padding:0}
+.x:hover{background:#cfdcdb}
+.vol{position:relative}
+.vp{display:none;position:absolute;top:100%;right:0;padding-top:6px;z-index:8}
+.vp>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:170px;display:flex;align-items:center;box-shadow:0 14px 30px -12px #000}
+.vol:hover .vp,.vol:focus-within .vp{display:block}
+#vs{width:100%;accent-color:#8fd6e6;cursor:pointer;margin:0}
+#snd{display:grid;place-items:center;padding:0}
+.foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 2px 0;font-size:13px;color:var(--dim)}
+.foot a{color:#8fd6e6;text-decoration:none}
+.foot a:hover{text-decoration:underline}
