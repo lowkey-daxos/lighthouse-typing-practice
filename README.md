@@ -4,6 +4,8 @@ A typing game in the browser. Words fall from the top of the screen and you type
 
 **Play:** https://lowkey-daxos.github.io/lighthouse-typing-practice/
 
+![Words falling towards the village in falling-words mode](docs/screenshot.png)
+
 ## What's in it
 
 - **Falling words.** Words drop faster with each level. Four difficulties change word length and fall speed.
