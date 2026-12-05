@@ -236,12 +236,14 @@ function statsPage(was){
 // the input is always cleared, in word mode it only mirrors the progress of the current word
 inp.addEventListener('input',()=>{const v=inp.value;inp.value='';for(const ch of v)kk(ch);if(G.tgt)inp.value=G.tgt.t.slice(0,G.tgt.k)});
 inp.addEventListener('keydown',e=>{
- if(e.key==='Escape'){pause(!paused);e.preventDefault();return}
  if(G.mode==='sent'&&running){if(e.key===' '||e.key==='Backspace'||e.key==='Enter')e.preventDefault();if(e.key===' ')skey(' ');return}
  if(e.key==='Backspace'||e.key==='Enter'||e.key===' '){e.preventDefault();if(e.key!=='Enter'&&G.tgt){G.tgt.k=0;G.tgt=null;inp.value=''}}
 });
 stage.addEventListener('pointerdown',e=>{if(running&&!paused&&!e.target.closest('.page')){e.preventDefault();inp.focus({preventScroll:true})}});
-document.addEventListener('keydown',e=>{if(running&&!paused&&document.activeElement!==inp&&e.key.length===1&&!e.ctrlKey&&!e.metaKey){inp.focus({preventScroll:true})}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(running){pause(!paused);e.preventDefault()}return}
+ if(running&&!paused&&document.activeElement!==inp&&e.key.length===1&&!e.ctrlKey&&!e.metaKey){inp.focus({preventScroll:true})}
+});
 window.addEventListener('blur',()=>{if(running&&!paused)pause(true);store()});
 window.addEventListener('beforeunload',store);
 $('pg').addEventListener('click',e=>{const b=e.target.closest('.seg');if(!b)return;
